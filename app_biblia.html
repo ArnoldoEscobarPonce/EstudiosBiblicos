@@ -234,6 +234,39 @@
         .profile-form-actions { display:flex; gap:8px; margin-top:14px; align-items:center; }
         .profile-divider { border:none; border-top:1px solid var(--border); margin:16px 0 12px; }
         .profile-section-title { font-size:.85rem; color:var(--text-light); margin-bottom:8px; }
+        /* ===== Reportes de avance (perfiles) ===== */
+        #profileModal .modal-content { max-width:620px; }
+        .report-buttons { display:flex; gap:8px; flex-wrap:wrap; }
+        .report-scroll { overflow-x:auto; margin-top:10px; }
+        .report-table { width:100%; border-collapse:collapse; font-size:.78rem; }
+        .report-table th { text-align:left; font-weight:600; color:var(--text-light); padding:6px 8px; border-bottom:1px solid var(--border); white-space:nowrap; }
+        .report-table td { padding:6px 8px; border-bottom:1px solid rgba(0,0,0,0.06); white-space:nowrap; }
+        .report-table tr.is-active td { background:rgba(44,95,45,0.08); }
+        .report-rank { color:var(--text-light); font-variant-numeric:tabular-nums; }
+        .report-profile { display:inline-flex; align-items:center; gap:6px; min-width:110px; }
+        .report-profile-avatar { font-size:1.05rem; }
+        .report-profile-name { max-width:120px; overflow:hidden; text-overflow:ellipsis; }
+        .report-bar { display:inline-block; width:70px; height:6px; background:#e0e0e0; border-radius:3px; overflow:hidden; vertical-align:middle; }
+        .report-bar-fill { display:block; height:100%; background:var(--primary); }
+        .report-pct { display:inline-block; width:34px; text-align:right; margin-left:6px; color:var(--text-light); font-variant-numeric:tabular-nums; }
+        .report-empty { color:var(--text-light); font-size:.82rem; padding:10px 0; }
+        .report-caption { margin-top:8px; font-size:.72rem; color:var(--text-light); }
+        .report-toolbar { display:flex; align-items:center; gap:8px; margin-top:12px; font-size:.82rem; color:var(--text-light); flex-wrap:wrap; }
+        .report-head { display:flex; align-items:center; gap:10px; margin-top:10px; }
+        .report-head-avatar { width:42px; height:42px; border-radius:50%; border:1px solid var(--border); background:var(--card-bg); display:flex; align-items:center; justify-content:center; font-size:1.35rem; flex-shrink:0; }
+        .report-head-name { font-weight:600; color:var(--text); }
+        .report-head-sub { font-size:.75rem; color:var(--text-light); }
+        .report-metrics { display:grid; grid-template-columns:repeat(auto-fit,minmax(86px,1fr)); gap:8px; margin-top:10px; }
+        .report-metric { background:rgba(44,95,45,0.06); border-radius:6px; padding:8px; text-align:center; }
+        .report-metric-value { font-weight:700; color:var(--primary); font-size:.92rem; }
+        .report-metric-label { font-size:.66rem; color:var(--text-light); text-transform:uppercase; letter-spacing:.04em; }
+        .report-note { margin-top:10px; font-size:.78rem; padding:8px 10px; background:rgba(44,95,45,0.08); border-left:3px solid var(--primary); border-radius:4px; }
+        .report-sections { margin-top:10px; display:grid; gap:4px; }
+        .report-section-row { display:flex; align-items:center; gap:8px; font-size:.76rem; }
+        .report-section-label { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:var(--text); }
+        .report-section-bar { width:64px; height:5px; background:#e0e0e0; border-radius:3px; overflow:hidden; flex-shrink:0; }
+        .report-section-fill { display:block; height:100%; background:var(--secondary); }
+        .report-section-pct { width:34px; text-align:right; color:var(--text-light); flex-shrink:0; }
         .daily-reading { background:linear-gradient(135deg,#fff9c4,#fff59d); padding:15px; border-radius:8px; margin-bottom:15px; border-left:4px solid var(--secondary); }
         .daily-reading h3 { color:var(--secondary); margin-bottom:10px; font-size:1rem; }
         .footer { text-align:center; padding:20px; color:var(--text-light); font-size:.85rem; border-top:1px solid var(--border); margin-top:20px; }
@@ -349,6 +382,8 @@
                     <button class="btn btn-outline btn-sm" id="btnPrevVerse">◀</button>
                     <button class="btn btn-outline btn-sm" id="btnNextVerse">▶</button>
                     <button class="btn btn-primary btn-sm" id="btnMarkRead">✓ Marcar</button>
+                    <button class="btn btn-outline btn-sm" id="btnMarkChapter" title="Marcar todos los versículos de este capítulo como leídos">✓✓ Capítulo</button>
+                    <button class="btn btn-outline btn-sm" id="btnUnmarkChapter" title="Quitar la marca de leído a todos los versículos de este capítulo">✗✗ Capítulo</button>
                     <button class="btn btn-secondary btn-sm" id="btnOpenNav">📍 Ir a...</button>
                 </div>
             </div>
@@ -382,7 +417,7 @@
             <div id="planContent"></div>
         </div>
     </div>
-    <div class="modal" id="profileModal" onclick="if(event.target===this)closeProfileModal()"><div class="modal-content"><h2>👤 Perfiles</h2><div class="profile-section-title">Elige un perfil para cargar su progreso, o administra los existentes:</div><div id="profileList"></div><hr class="profile-divider"><div class="profile-section-title" id="profileFormTitle">➕ Nuevo perfil</div><div style="display:flex;gap:8px;align-items:center;"><input type="text" class="search-input" id="profileNameInput" placeholder="Nombre del perfil..." maxlength="30" style="flex:1;"></div><div class="profile-section-title" style="margin-top:10px;">Avatar:</div><div class="profile-avatar-picker" id="profileAvatarPicker"></div><div class="profile-section-title" style="margin-top:12px;">🎯 Meta de lectura (opcional):</div><div style="display:flex;gap:8px;align-items:center;margin-top:6px;flex-wrap:wrap;"><input type="number" class="search-input" id="profileGoalVerses" min="1" placeholder="Versículos" style="width:110px;flex:0 0 auto;"><span style="font-size:.8rem;color:var(--text-light);">para el</span><input type="date" class="search-input" id="profileGoalDate" style="width:155px;flex:0 0 auto;"><button type="button" class="clear-btn" id="btnProfileGoalClear">Quitar</button></div><div class="profile-form-actions"><button class="btn btn-primary" id="btnProfileSave">Guardar</button><button class="btn btn-outline" id="btnProfileCancel" style="display:none;">Cancelar edición</button></div><hr class="profile-divider"><div class="profile-section-title">📥 Copia de seguridad — exporta el progreso de un perfil con el botón ⬇️ de la lista, o importa un archivo JSON:</div><div class="profile-form-actions" style="margin-top:0;"><button class="btn btn-outline" id="btnProfileImport">📥 Importar perfil</button><input type="file" id="profileImportFile" accept=".json,application/json" style="display:none;"></div></div></div>
+    <div class="modal" id="profileModal" onclick="if(event.target===this)closeProfileModal()"><div class="modal-content"><h2>👤 Perfiles</h2><div class="profile-section-title">Elige un perfil para cargar su progreso, o administra los existentes:</div><div id="profileList"></div><hr class="profile-divider"><div class="profile-section-title">📈 Reportes de avance</div><div class="report-buttons"><button type="button" class="btn btn-outline btn-sm" id="btnProfileCompare">📊 Comparar perfiles</button><button type="button" class="btn btn-outline btn-sm" id="btnProfileSingle">👤 Reporte por perfil</button></div><div id="profileReport"></div><hr class="profile-divider"><div class="profile-section-title" id="profileFormTitle">➕ Nuevo perfil</div><div style="display:flex;gap:8px;align-items:center;"><input type="text" class="search-input" id="profileNameInput" placeholder="Nombre del perfil..." maxlength="30" style="flex:1;"></div><div class="profile-section-title" style="margin-top:10px;">Avatar:</div><div class="profile-avatar-picker" id="profileAvatarPicker"></div><div class="profile-section-title" style="margin-top:12px;">🎯 Meta de lectura (opcional):</div><div style="display:flex;gap:8px;align-items:center;margin-top:6px;flex-wrap:wrap;"><input type="number" class="search-input" id="profileGoalVerses" min="1" placeholder="Versículos" style="width:110px;flex:0 0 auto;"><span style="font-size:.8rem;color:var(--text-light);">para el</span><input type="date" class="search-input" id="profileGoalDate" style="width:155px;flex:0 0 auto;"><button type="button" class="clear-btn" id="btnProfileGoalClear">Quitar</button></div><div class="profile-form-actions"><button class="btn btn-primary" id="btnProfileSave">Guardar</button><button class="btn btn-outline" id="btnProfileCancel" style="display:none;">Cancelar edición</button></div><hr class="profile-divider"><div class="profile-section-title">📥 Copia de seguridad — exporta el progreso de un perfil con el botón ⬇️ de la lista, o importa un archivo JSON:</div><div class="profile-form-actions" style="margin-top:0;"><button class="btn btn-outline" id="btnProfileImport">📥 Importar perfil</button><input type="file" id="profileImportFile" accept=".json,application/json" style="display:none;"></div></div></div>
     <div class="modal" id="navModal"><div class="modal-content"><h2>Ir a...</h2><div class="search-container"><input type="text" class="search-input" placeholder="Buscar libro o versículo..." id="modalSearchInput"></div><ul class="modal-book-list" id="modalBookList"></ul><div id="modalSearchResults" class="search-results"></div></div></div>
     <div class="footer">Biblia Reina Valera 1960 - Texto en dominio público</div>
     <div class="mobile-actions" id="mobileActions">
@@ -81041,6 +81076,7 @@
             }
             const cancelBtn = document.getElementById('btnProfileCancel');
             if (cancelBtn) cancelBtn.style.display = editing ? '' : 'none';
+            renderProfileReport();
         }
 
         function getProfileEditing() {
@@ -81219,6 +81255,279 @@
             }
             const goalTxt = formatProfileGoalStatus(summary);
             return goalTxt ? base + ' · ' + goalTxt : base;
+        }
+
+        // ============ REPORTES DE AVANCE ============
+        let profileReportMode = null;   // null | 'compare' | 'single'
+        let profileReportId = null;
+
+        // Calcula el avance de un conjunto de datos de perfil sin depender del perfil activo
+        function computeReadingStats(data) {
+            const readMap = (data && data.readVerses) || {};
+            const readCount = Object.keys(readMap).length;
+            const sectionOf = {};
+            const sectionById = {};
+            const sections = Object.keys(BIBLE_SECTIONS).map(id => {
+                BIBLE_SECTIONS[id].forEach(book => { sectionOf[book] = id; });
+                const sec = { id: id, label: BIBLE_SECTION_LABELS[id] || id, read: 0, total: 0 };
+                sectionById[id] = sec;
+                return sec;
+            });
+            let totalVerses = 0, totalChapters = 0, chaptersCompleted = 0, totalBooks = 0, booksCompleted = 0;
+            Object.keys(BIBLE).forEach(book => {
+                const chapters = BIBLE[book] && BIBLE[book].chapters;
+                if (!chapters || !Object.keys(chapters).length) return;
+                const section = sectionById[sectionOf[book]];
+                let bookCompleted = true;
+                totalBooks++;
+                Object.keys(chapters).forEach(ch => {
+                    const verses = chapters[ch];
+                    let readInChapter = 0;
+                    verses.forEach((_, idx) => {
+                        totalVerses++;
+                        if (section) section.total++;
+                        if (readMap[`${book}_${ch}_${idx + 1}`]) { readInChapter++; if (section) section.read++; }
+                    });
+                    totalChapters++;
+                    if (readInChapter === verses.length) chaptersCompleted++; else bookCompleted = false;
+                });
+                if (bookCompleted) booksCompleted++;
+            });
+            return {
+                readCount: readCount,
+                totalVerses: totalVerses,
+                percent: totalVerses ? Math.round((readCount / totalVerses) * 100) : 0,
+                chaptersCompleted: chaptersCompleted,
+                totalChapters: totalChapters,
+                booksCompleted: booksCompleted,
+                totalBooks: totalBooks,
+                sections: sections.map(sec => ({ id: sec.id, label: sec.label, percent: sec.total ? Math.round((sec.read / sec.total) * 100) : 0 })),
+                streak: (data && data.readingStreak) || 0,
+                goal: (data && data.readingGoal) || null,
+                lastReadingPosition: (data && data.lastReadingPosition) || null
+            };
+        }
+
+        function renderProfileReport() {
+            const box = document.getElementById('profileReport');
+            if (!box) return;
+            const compareBtn = document.getElementById('btnProfileCompare');
+            const singleBtn = document.getElementById('btnProfileSingle');
+            if (compareBtn) { compareBtn.classList.toggle('btn-primary', profileReportMode === 'compare'); compareBtn.classList.toggle('btn-outline', profileReportMode !== 'compare'); }
+            if (singleBtn) { singleBtn.classList.toggle('btn-primary', profileReportMode === 'single'); singleBtn.classList.toggle('btn-outline', profileReportMode !== 'single'); }
+            box.innerHTML = '';
+            if (!profileReportMode) return;
+            if (!profiles.length) {
+                const empty = document.createElement('div');
+                empty.className = 'report-empty';
+                empty.textContent = 'Crea un perfil para ver reportes de avance.';
+                box.appendChild(empty);
+                return;
+            }
+            if (profileReportMode === 'compare') renderComparativeReport(box);
+            else renderSingleProfileReport(box);
+        }
+
+        function makeReportBar(percent, fillClass) {
+            const bar = document.createElement('span');
+            bar.className = 'report-bar';
+            const fill = document.createElement('span');
+            fill.className = fillClass || 'report-bar-fill';
+            fill.style.width = Math.max(0, Math.min(100, percent)) + '%';
+            bar.appendChild(fill);
+            return bar;
+        }
+
+        function renderComparativeReport(box) {
+            const rows = profiles.map(p => ({ profile: p, stats: computeReadingStats(loadProfileDataFor(p.id)) }))
+                .sort((a, b) => b.stats.readCount - a.stats.readCount);
+            const scroll = document.createElement('div');
+            scroll.className = 'report-scroll';
+            const table = document.createElement('table');
+            table.className = 'report-table';
+            const thead = document.createElement('thead');
+            const headRow = document.createElement('tr');
+            ['#', 'Perfil', 'Avance', 'Versículos', 'Capítulos', 'Libros', 'Racha'].forEach(txt => {
+                const th = document.createElement('th');
+                th.textContent = txt;
+                headRow.appendChild(th);
+            });
+            thead.appendChild(headRow);
+            table.appendChild(thead);
+            const tbody = document.createElement('tbody');
+            rows.forEach((row, idx) => {
+                const tr = document.createElement('tr');
+                if (row.profile.id === activeProfileId) tr.classList.add('is-active');
+                const rank = document.createElement('td');
+                rank.className = 'report-rank';
+                rank.textContent = String(idx + 1);
+                const who = document.createElement('td');
+                const whoWrap = document.createElement('span');
+                whoWrap.className = 'report-profile';
+                const av = document.createElement('span');
+                av.className = 'report-profile-avatar';
+                av.textContent = row.profile.avatar || '👤';
+                const nm = document.createElement('span');
+                nm.className = 'report-profile-name';
+                nm.textContent = row.profile.name;
+                nm.title = row.profile.name;
+                whoWrap.appendChild(av);
+                whoWrap.appendChild(nm);
+                who.appendChild(whoWrap);
+                const prog = document.createElement('td');
+                prog.appendChild(makeReportBar(row.stats.percent));
+                const pct = document.createElement('span');
+                pct.className = 'report-pct';
+                pct.textContent = row.stats.percent + '%';
+                prog.appendChild(pct);
+                const verses = document.createElement('td');
+                verses.textContent = fmtInt(row.stats.readCount);
+                const chapters = document.createElement('td');
+                chapters.textContent = row.stats.chaptersCompleted + '/' + row.stats.totalChapters;
+                const books = document.createElement('td');
+                books.textContent = row.stats.booksCompleted + '/' + row.stats.totalBooks;
+                const streak = document.createElement('td');
+                streak.textContent = '🔥 ' + row.stats.streak;
+                [rank, who, prog, verses, chapters, books, streak].forEach(td => tr.appendChild(td));
+                tbody.appendChild(tr);
+            });
+            table.appendChild(tbody);
+            scroll.appendChild(table);
+            box.appendChild(scroll);
+            const caption = document.createElement('div');
+            caption.className = 'report-caption';
+            caption.textContent = 'Ordenado por versículos leídos. Capítulos y libros cuentan solo los completos.';
+            box.appendChild(caption);
+        }
+
+        function renderSingleProfileReport(box) {
+            if (!profiles.some(p => p.id === profileReportId)) profileReportId = activeProfileId || profiles[0].id;
+            const profile = profiles.find(p => p.id === profileReportId) || profiles[0];
+            profileReportId = profile.id;
+            const stats = computeReadingStats(loadProfileDataFor(profile.id));
+
+            const toolbar = document.createElement('div');
+            toolbar.className = 'report-toolbar';
+            const label = document.createElement('label');
+            label.htmlFor = 'reportProfileSelect';
+            label.textContent = 'Perfil:';
+            const select = document.createElement('select');
+            select.className = 'search-input';
+            select.id = 'reportProfileSelect';
+            select.style.width = 'auto';
+            select.style.flex = '0 0 auto';
+            select.style.padding = '4px 8px';
+            profiles.forEach(p => {
+                const opt = document.createElement('option');
+                opt.value = p.id;
+                opt.textContent = p.avatar + ' ' + p.name;
+                if (p.id === profile.id) opt.selected = true;
+                select.appendChild(opt);
+            });
+            select.onchange = () => { profileReportId = select.value; renderProfileReport(); };
+            toolbar.appendChild(label);
+            toolbar.appendChild(select);
+            box.appendChild(toolbar);
+
+            const head = document.createElement('div');
+            head.className = 'report-head';
+            const av = document.createElement('div');
+            av.className = 'report-head-avatar';
+            av.textContent = profile.avatar || '👤';
+            const headText = document.createElement('div');
+            const nm = document.createElement('div');
+            nm.className = 'report-head-name';
+            nm.textContent = profile.name + (profile.id === activeProfileId ? ' (activo)' : '');
+            const sub = document.createElement('div');
+            sub.className = 'report-head-sub';
+            sub.textContent = stats.percent + '% de la Biblia · ' + fmtInt(stats.readCount) + ' de ' + fmtInt(stats.totalVerses) + ' versículos';
+            headText.appendChild(nm);
+            headText.appendChild(sub);
+            head.appendChild(av);
+            head.appendChild(headText);
+            box.appendChild(head);
+
+            const bigBar = document.createElement('div');
+            bigBar.className = 'profile-mini-bar';
+            bigBar.style.height = '8px';
+            bigBar.style.marginTop = '10px';
+            const bigFill = document.createElement('div');
+            bigFill.className = 'profile-mini-fill';
+            bigFill.style.width = stats.percent + '%';
+            bigBar.appendChild(bigFill);
+            box.appendChild(bigBar);
+
+            const goalPercent = (stats.goal && stats.goal.verses > 0) ? Math.min(100, Math.round((stats.readCount / stats.goal.verses) * 100)) : null;
+            const metrics = document.createElement('div');
+            metrics.className = 'report-metrics';
+            [
+                ['Versículos', fmtInt(stats.readCount)],
+                ['Capítulos', stats.chaptersCompleted + '/' + stats.totalChapters],
+                ['Libros', stats.booksCompleted + '/' + stats.totalBooks],
+                ['Racha', stats.streak + (stats.streak === 1 ? ' día' : ' días')],
+                ['Meta', goalPercent === null ? '—' : goalPercent + '%']
+            ].forEach(item => {
+                const cell = document.createElement('div');
+                cell.className = 'report-metric';
+                const value = document.createElement('div');
+                value.className = 'report-metric-value';
+                value.textContent = item[1];
+                const labelEl = document.createElement('div');
+                labelEl.className = 'report-metric-label';
+                labelEl.textContent = item[0];
+                cell.appendChild(value);
+                cell.appendChild(labelEl);
+                metrics.appendChild(cell);
+            });
+            box.appendChild(metrics);
+
+            const goalTxt = formatProfileGoalStatus(stats);
+            if (goalTxt) {
+                const note = document.createElement('div');
+                note.className = 'report-note';
+                note.textContent = goalTxt;
+                box.appendChild(note);
+            }
+            const lastTxt = formatProfileLastRead(stats);
+            if (lastTxt) {
+                const last = document.createElement('div');
+                last.className = 'report-caption';
+                last.textContent = lastTxt;
+                box.appendChild(last);
+            }
+
+            const sectionsTitle = document.createElement('div');
+            sectionsTitle.className = 'report-caption';
+            sectionsTitle.style.marginTop = '12px';
+            sectionsTitle.textContent = 'Avance por secciones:';
+            box.appendChild(sectionsTitle);
+            const sectionsWrap = document.createElement('div');
+            sectionsWrap.className = 'report-sections';
+            stats.sections.forEach(sec => {
+                const row = document.createElement('div');
+                row.className = 'report-section-row';
+                const lab = document.createElement('span');
+                lab.className = 'report-section-label';
+                lab.textContent = sec.label;
+                const bar = document.createElement('span');
+                bar.className = 'report-section-bar';
+                const fill = document.createElement('span');
+                fill.className = 'report-section-fill';
+                fill.style.width = sec.percent + '%';
+                bar.appendChild(fill);
+                const pct = document.createElement('span');
+                pct.className = 'report-section-pct';
+                pct.textContent = sec.percent + '%';
+                row.appendChild(lab);
+                row.appendChild(bar);
+                row.appendChild(pct);
+                sectionsWrap.appendChild(row);
+            });
+            box.appendChild(sectionsWrap);
+            box.appendChild(Object.assign(document.createElement('div'), {
+                className: 'report-caption',
+                textContent: 'Los datos se leen de la copia guardada de cada perfil; no cambian al perfil activo.'
+            }));
         }
 
         // ============ EXPORTAR / IMPORTAR PERFIL ============
@@ -81586,6 +81895,8 @@
             document.getElementById('btnPrevVerse').onclick = () => navigateVerse(-1);
             document.getElementById('btnNextVerse').onclick = () => navigateVerse(1);
             document.getElementById('btnMarkRead').onclick = markCurrentVerseRead;
+            document.getElementById('btnMarkChapter').onclick = markChapterRead;
+            document.getElementById('btnUnmarkChapter').onclick = unmarkChapterRead;
             document.getElementById('btnOpenNav').onclick = () => openNavModal();
             document.getElementById('btnClearData').onclick = clearAllData;
             document.getElementById('btnProfile').onclick = openProfileModal;
@@ -81602,6 +81913,8 @@
                 handleProfileImportFile(e.target.files && e.target.files[0]);
                 e.target.value = '';
             };
+            document.getElementById('btnProfileCompare').onclick = () => { profileReportMode = 'compare'; renderProfileReport(); };
+            document.getElementById('btnProfileSingle').onclick = () => { profileReportMode = 'single'; renderProfileReport(); };
             document.getElementById('profileNameInput').onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); saveProfileForm(); } };
             document.getElementById('bookFilterInput').oninput = applyBookFilterUI;
             document.getElementById('bookFilterClear').onclick = () => {
@@ -81814,6 +82127,7 @@
             // Sincronizar el árbol de libros (marca y expande el libro/capítulo actual)
             renderBookList();
             saveReadingPosition();
+            setupAutoMarkObserver();
             // Scroll al versículo actual después de renderizar
             setTimeout(() => {
                 const versesEls = container.querySelectorAll('.verse');
@@ -81898,6 +82212,68 @@
             }
         }
 
+        // ===== Marcado automático al hacer scroll =====
+        // Marca un versículo solo si permanece visible AUTO_MARK_DELAY ms, para que
+        // desplazarse rápido por el capítulo no marque todo como leído.
+        // Se reconstruye en cada loadChapter(), que reemplaza los .verse del contenedor.
+        const AUTO_MARK_DELAY = 800;
+        let autoMarkObserver = null;
+        const autoMarkTimers = new Map();
+
+        function setupAutoMarkObserver() {
+            if (autoMarkObserver) { autoMarkObserver.disconnect(); autoMarkObserver = null; }
+            autoMarkTimers.forEach(clearTimeout);
+            autoMarkTimers.clear();
+            const container = document.getElementById('versesContainer');
+            const activo = document.getElementById('autoMark');
+            if (!container || !activo || !activo.checked || typeof IntersectionObserver === 'undefined') return;
+            autoMarkObserver = new IntersectionObserver(entries => {
+                entries.forEach(({ target, isIntersecting }) => {
+                    const key = target.dataset.verseKey;
+                    if (!key) return;
+                    if (!isIntersecting) {
+                        clearTimeout(autoMarkTimers.get(key));
+                        autoMarkTimers.delete(key);
+                    } else if (!autoMarkTimers.has(key)) {
+                        autoMarkTimers.set(key, setTimeout(() => {
+                            autoMarkTimers.delete(key);
+                            markVerseRead(key);
+                        }, AUTO_MARK_DELAY));
+                    }
+                });
+            }, { root: null, rootMargin: '0px 0px -15% 0px', threshold: 0.4 });
+            container.querySelectorAll('.verse').forEach(el => autoMarkObserver.observe(el));
+        }
+
+        // Marca o desmarca el capítulo completo (una sola escritura en el perfil)
+        function setChapterReadState(markRead) {
+            const verses = BIBLE[currentBook]?.chapters?.[currentChapter];
+            if (!verses || !verses.length) return;
+            let changed = 0;
+            verses.forEach((_, idx) => {
+                const key = `${currentBook}_${currentChapter}_${idx + 1}`;
+                if (markRead && !readVerses[key]) { readVerses[key] = Date.now(); changed++; }
+                else if (!markRead && readVerses[key]) { delete readVerses[key]; changed++; }
+            });
+            if (!changed) return;
+            saveProfileData('readVerses', readVerses);
+            if (markRead) {
+                recentReadings.unshift({ reference: `${currentBook} ${currentChapter}`, date: new Date().toISOString() });
+                if (recentReadings.length > 20) recentReadings.pop();
+                saveProfileData('recentReadings', recentReadings);
+                updateStreak();
+            }
+            updateStats();
+            updateDailyReading();
+            renderPlan();
+            updatePlanNavBadge();
+            loadChapter();
+        }
+
+        function markChapterRead() { setChapterReadState(true); }
+
+        function unmarkChapterRead() { setChapterReadState(false); }
+
         function updateStreak() {
             const today = new Date().toDateString();
             if (!lastReadingDate) { readingStreak = 1; lastReadingDate = today; }
@@ -81963,19 +82339,25 @@
             renderRecentReadings();
         }
 
+        const BIBLE_SECTIONS = {
+            pentateuco: ['Génesis','Éxodo','Levítico','Números','Deuteronomio'],
+            historia: ['Josué','Jueces','Rut','1 Samuel','2 Samuel','1 Reyes','2 Reyes','1 Crónicas','2 Crónicas','Esdras','Nehemías','Ester'],
+            poetica: ['Job','Salmos','Proverbios','Eclesiastés','Cantar de los Cantares'],
+            mayores: ['Isaías','Jeremías','Lamentaciones','Ezequiel','Daniel'],
+            menores: ['Oseas','Joel','Amós','Abdías','Jonás','Miqueas','Nahum','Habacuc','Sofonías','Hageo','Zacarías','Malaquías'],
+            evangelios: ['Mateo','Marcos','Lucas','Juan'],
+            epistolas: ['Romanos','1 Corintios','2 Corintios','Gálatas','Efesios','Filipenses','Colosenses','1 Tesalonicenses','2 Tesalonicenses','1 Timoteo','2 Timoteo','Tito','Filemón','Hebreos','Santiago','1 Pedro','2 Pedro','1 Juan','2 Juan','3 Juan','Judas'],
+            apocalipsis: ['Apocalipsis']
+        };
+
+        const BIBLE_SECTION_LABELS = {
+            pentateuco: 'Pentateuco', historia: 'Historia', poetica: 'Poesía', mayores: 'Profetas mayores',
+            menores: 'Profetas menores', evangelios: 'Evangelios', epistolas: 'Epístolas', apocalipsis: 'Apocalipsis'
+        };
+
         function updateSectionStats() {
-            const sections = {
-                pentateuco: ['Génesis','Éxodo','Levítico','Números','Deuteronomio'],
-                historia: ['Josué','Jueces','Rut','1 Samuel','2 Samuel','1 Reyes','2 Reyes','1 Crónicas','2 Crónicas','Esdras','Nehemías','Ester'],
-                poetica: ['Job','Salmos','Proverbios','Eclesiastés','Cantar de los Cantares'],
-                mayores: ['Isaías','Jeremías','Lamentaciones','Ezequiel','Daniel'],
-                menores: ['Oseas','Joel','Amós','Abdías','Jonás','Miqueas','Nahum','Habacuc','Sofonías','Hageo','Zacarías','Malaquías'],
-                evangelios: ['Mateo','Marcos','Lucas','Juan'],
-                epistolas: ['Romanos','1 Corintios','2 Corintios','Gálatas','Efesios','Filipenses','Colosenses','1 Tesalonicenses','2 Tesalonicenses','1 Timoteo','2 Timoteo','Tito','Filemón','Hebreos','Santiago','1 Pedro','2 Pedro','1 Juan','2 Juan','3 Juan','Judas'],
-                apocalipsis: ['Apocalipsis']
-            };
-            Object.keys(sections).forEach(section => {
-                const books = sections[section];
+            Object.keys(BIBLE_SECTIONS).forEach(section => {
+                const books = BIBLE_SECTIONS[section];
                 let total = 0, read = 0;
                 books.forEach(book => {
                     if (BIBLE[book]) {
