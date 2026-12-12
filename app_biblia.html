@@ -47,7 +47,7 @@
             --md-secondary-container:#f3ddba; --md-on-secondary-container:#4a2c08;
             --md-tertiary-container:#f0d48a;
             --md-surface:#f8eed3; --md-surface-variant:#ead9b8;
-            --md-on-surface:#33240f; --md-on-surface-variant:#7a6a4a;
+            --md-on-surface:#33240f; --md-on-surface-variant:#6b5a3a;
             --md-outline:#a68c5e; --md-outline-variant:#dcc49c;
             --md-error:#9e2b1f; --md-error-container:#f2d5c4;
             --md-scrim:rgba(51,36,15,.45);
@@ -96,8 +96,259 @@
             --chip-bg:rgba(255,255,255,.10); --chip-border:rgba(255,255,255,.28);
             --soft-green:var(--md-state-hover); --soft-green-strong:var(--md-state-press);
         }
+        /* ===== Temas extra (mismos nombres y paletas que app_audio.html) ===== */
+        body[data-theme="wmp-blue"] {
+            --md-primary:#1a6fc4; --md-on-primary:#ffffff;
+            --md-primary-container:#b7d6ef; --md-on-primary-container:#08243d;
+            --md-secondary:#2a5a8a; --md-on-secondary:#ffffff;
+            --md-secondary-container:#c9dcee; --md-on-secondary-container:#123048;
+            --md-tertiary-container:#d8e8f7;
+            --md-surface:#c0d9ed; --md-surface-variant:#aac8e0;
+            --md-on-surface:#0a1a2a; --md-on-surface-variant:#1a3a5a;
+            --md-outline:#6a8aa8; --md-outline-variant:#a8c4dc;
+            --md-error:#a53a3a; --md-error-container:#f0d0d0;
+            --md-scrim:rgba(8,36,61,.45); --md-state-hover:rgba(26,111,196,.10); --md-state-press:rgba(26,111,196,.18);
+            --bg:#dce9f5; --read:rgba(26,111,196,.20); --chip-bg:rgba(255,255,255,.45); --chip-border:rgba(255,255,255,.7);
+        }
+        body[data-theme="wmp-classic"] {
+            --md-primary:#3a6ea5; --md-on-primary:#ffffff;
+            --md-primary-container:#b9cde0; --md-on-primary-container:#0a1c2c;
+            --md-secondary:#4a5a6a; --md-on-secondary:#ffffff;
+            --md-secondary-container:#cdd6de; --md-on-secondary-container:#1a2430;
+            --md-tertiary-container:#dde4ea;
+            --md-surface:#d4d4d4; --md-surface-variant:#c8c8c8;
+            --md-on-surface:#000000; --md-on-surface-variant:#333333;
+            --md-outline:#8a8a8a; --md-outline-variant:#b8b8b8;
+            --md-error:#a53a3a; --md-error-container:#ecd4d4;
+            --md-scrim:rgba(0,0,0,.45); --md-state-hover:rgba(58,110,165,.10); --md-state-press:rgba(58,110,165,.18);
+            --bg:#e8e8e8; --read:rgba(58,110,165,.20); --chip-bg:rgba(255,255,255,.55); --chip-border:rgba(255,255,255,.8);
+        }
+        body[data-theme="winamp-classic"] {
+            --md-primary:#00ff00; --md-on-primary:#062a06;
+            --md-primary-container:#0d3d0d; --md-on-primary-container:#66ff66;
+            --md-secondary:#00cc00; --md-on-secondary:#052505;
+            --md-secondary-container:#123012; --md-on-secondary-container:#88ff88;
+            --md-tertiary-container:#1a3d1a;
+            --md-surface:#222222; --md-surface-variant:#2a2a2a;
+            --md-on-surface:#00cc00; --md-on-surface-variant:#4a9a4a;
+            --md-outline:#2f7a2f; --md-outline-variant:#1f4a1f;
+            --md-error:#ff3333; --md-error-container:#4a0f0f;
+            --md-scrim:rgba(0,0,0,.7); --md-state-hover:rgba(0,255,0,.08); --md-state-press:rgba(0,255,0,.14);
+            --md-elev-1:0 1px 2px rgba(0,0,0,.6),0 1px 3px 1px rgba(0,0,0,.5);
+            --md-elev-2:0 1px 2px rgba(0,0,0,.65),0 2px 6px 2px rgba(0,0,0,.5);
+            --md-elev-3:0 4px 8px 3px rgba(0,0,0,.55),0 1px 3px rgba(0,0,0,.6);
+            --bg:#1a1a1a; --read:rgba(0,255,0,.20); --chip-bg:rgba(0,255,0,.15); --chip-border:rgba(0,255,0,.45);
+        }
+        body[data-theme="winamp-bento"] {
+            --md-primary:#6a6aff; --md-on-primary:#0a0a14;
+            --md-primary-container:#262640; --md-on-primary-container:#b0b0ff;
+            --md-secondary:#8a8aff; --md-on-secondary:#0a0a14;
+            --md-secondary-container:#1e1e33; --md-on-secondary-container:#c8c8ff;
+            --md-tertiary-container:#2a2a3d;
+            --md-surface:#16161f; --md-surface-variant:#1e1e2a;
+            --md-on-surface:#c0c0e0; --md-on-surface-variant:#9090b0;
+            --md-outline:#5a5a80; --md-outline-variant:#2e2e44;
+            --md-error:#ff4a4a; --md-error-container:#3d1414;
+            --md-scrim:rgba(0,0,0,.7); --md-state-hover:rgba(106,106,255,.10); --md-state-press:rgba(106,106,255,.18);
+            --md-elev-1:0 1px 2px rgba(0,0,0,.6),0 1px 3px 1px rgba(0,0,0,.5);
+            --md-elev-2:0 1px 2px rgba(0,0,0,.65),0 2px 6px 2px rgba(0,0,0,.5);
+            --md-elev-3:0 4px 8px 3px rgba(0,0,0,.55),0 1px 3px rgba(0,0,0,.6);
+            --bg:#0d0d14; --read:rgba(106,106,255,.22); --chip-bg:rgba(255,255,255,.10); --chip-border:rgba(255,255,255,.28);
+        }
+        body[data-theme="winamp-modern"] {
+            --md-primary:#ff8800; --md-on-primary:#241000;
+            --md-primary-container:#4a3218; --md-on-primary-container:#ffc880;
+            --md-secondary:#ffaa33; --md-on-secondary:#241000;
+            --md-secondary-container:#3d3020; --md-on-secondary-container:#ffd9a0;
+            --md-tertiary-container:#4a3a2a;
+            --md-surface:#3a3a3a; --md-surface-variant:#4a4a4a;
+            --md-on-surface:#e0e0e0; --md-on-surface-variant:#b0b0b0;
+            --md-outline:#7a7a7a; --md-outline-variant:#555555;
+            --md-error:#ff3333; --md-error-container:#4a1010;
+            --md-scrim:rgba(0,0,0,.65); --md-state-hover:rgba(255,255,255,.08); --md-state-press:rgba(255,255,255,.14);
+            --md-elev-1:0 1px 2px rgba(0,0,0,.5),0 1px 3px 1px rgba(0,0,0,.4);
+            --md-elev-2:0 1px 2px rgba(0,0,0,.55),0 2px 6px 2px rgba(0,0,0,.45);
+            --md-elev-3:0 4px 8px 3px rgba(0,0,0,.45),0 1px 3px rgba(0,0,0,.55);
+            --bg:#2a2a2a; --read:rgba(255,136,0,.22); --chip-bg:rgba(255,255,255,.12); --chip-border:rgba(255,255,255,.3);
+        }
+        body[data-theme="casio-lcd"] {
+            --md-primary:#0a3a0a; --md-on-primary:#e8f0d8;
+            --md-primary-container:#a8b884; --md-on-primary-container:#0f2a0f;
+            --md-secondary:#2a4a2a; --md-on-secondary:#f0f4e4;
+            --md-secondary-container:#b8c49a; --md-on-secondary-container:#14260f;
+            --md-tertiary-container:#c0c49a;
+            --md-surface:#c0c09a; --md-surface-variant:#caca9a;
+            --md-on-surface:#1a1a0a; --md-on-surface-variant:#3a3a2a;
+            --md-outline:#6a6a4a; --md-outline-variant:#9a9a6a;
+            --md-error:#6a1a1a; --md-error-container:#dcc0b0;
+            --md-scrim:rgba(26,26,10,.45); --md-state-hover:rgba(10,58,10,.08); --md-state-press:rgba(10,58,10,.14);
+            --bg:#b5b58b; --read:rgba(10,58,10,.18); --chip-bg:rgba(255,255,255,.25); --chip-border:rgba(255,255,255,.5);
+        }
+        body[data-theme="wmp-greenhead"] {
+            --md-primary:#66ff66; --md-on-primary:#041404;
+            --md-primary-container:#1c3d1c; --md-on-primary-container:#b0ffb0;
+            --md-secondary:#99ff99; --md-on-secondary:#041404;
+            --md-secondary-container:#1a3a1a; --md-on-secondary-container:#c8ffc8;
+            --md-tertiary-container:#224522;
+            --md-surface:#0f1f0f; --md-surface-variant:#142a14;
+            --md-on-surface:#ccffcc; --md-on-surface-variant:#88ff88;
+            --md-outline:#3f7f3f; --md-outline-variant:#1f4a1f;
+            --md-error:#ff4455; --md-error-container:#3d0f12;
+            --md-scrim:rgba(0,0,0,.7); --md-state-hover:rgba(102,255,102,.08); --md-state-press:rgba(102,255,102,.16);
+            --md-elev-1:0 1px 2px rgba(0,0,0,.6),0 1px 3px 1px rgba(0,0,0,.5);
+            --md-elev-2:0 1px 2px rgba(0,0,0,.65),0 2px 6px 2px rgba(0,0,0,.5);
+            --md-elev-3:0 4px 8px 3px rgba(0,0,0,.55),0 1px 3px rgba(0,0,0,.6);
+            --bg:#0a120a; --read:rgba(102,255,102,.20); --chip-bg:rgba(102,255,102,.14); --chip-border:rgba(102,255,102,.42);
+        }
+        body[data-theme="hc-black"] {
+            --md-primary:#ffffff; --md-on-primary:#000000;
+            --md-primary-container:#333333; --md-on-primary-container:#ffffff;
+            --md-secondary:#cccccc; --md-on-secondary:#000000;
+            --md-secondary-container:#222222; --md-on-secondary-container:#ffffff;
+            --md-tertiary-container:#2a2a2a;
+            --md-surface:#0a0a0a; --md-surface-variant:#141414;
+            --md-on-surface:#ffffff; --md-on-surface-variant:#cccccc;
+            --md-outline:#888888; --md-outline-variant:#444444;
+            --md-error:#ff4444; --md-error-container:#3a0a0a;
+            --md-scrim:rgba(0,0,0,.8); --md-state-hover:rgba(255,255,255,.10); --md-state-press:rgba(255,255,255,.18);
+            --md-elev-1:0 1px 2px rgba(0,0,0,.8),0 1px 3px 1px rgba(0,0,0,.7);
+            --md-elev-2:0 1px 2px rgba(0,0,0,.85),0 2px 6px 2px rgba(0,0,0,.7);
+            --md-elev-3:0 4px 8px 3px rgba(0,0,0,.75),0 1px 3px rgba(0,0,0,.8);
+            --bg:#000000; --read:rgba(255,255,255,.18); --chip-bg:rgba(255,255,255,.15); --chip-border:rgba(255,255,255,.5);
+        }
+        body[data-theme="hc-white"] {
+            --md-primary:#000000; --md-on-primary:#ffffff;
+            --md-primary-container:#dcdcdc; --md-on-primary-container:#000000;
+            --md-secondary:#333333; --md-on-secondary:#ffffff;
+            --md-secondary-container:#e6e6e6; --md-on-secondary-container:#000000;
+            --md-tertiary-container:#efefef;
+            --md-surface:#f5f5f5; --md-surface-variant:#e8e8e8;
+            --md-on-surface:#000000; --md-on-surface-variant:#333333;
+            --md-outline:#666666; --md-outline-variant:#cccccc;
+            --md-error:#cc0000; --md-error-container:#f0cccc;
+            --md-scrim:rgba(0,0,0,.5); --md-state-hover:rgba(0,0,0,.06); --md-state-press:rgba(0,0,0,.12);
+            --bg:#ffffff; --read:rgba(0,0,0,.12); --chip-bg:rgba(0,0,0,.08); --chip-border:rgba(0,0,0,.3);
+        }
+        body[data-theme="hc-yellow"] {
+            --md-primary:#ffff00; --md-on-primary:#000000;
+            --md-primary-container:#3a3a00; --md-on-primary-container:#ffff00;
+            --md-secondary:#dddd00; --md-on-secondary:#000000;
+            --md-secondary-container:#262600; --md-on-secondary-container:#ffff66;
+            --md-tertiary-container:#2e2e00;
+            --md-surface:#0a0a00; --md-surface-variant:#141400;
+            --md-on-surface:#ffff00; --md-on-surface-variant:#cccc00;
+            --md-outline:#888800; --md-outline-variant:#444400;
+            --md-error:#ff4444; --md-error-container:#3a0000;
+            --md-scrim:rgba(0,0,0,.8); --md-state-hover:rgba(255,255,0,.08); --md-state-press:rgba(255,255,0,.16);
+            --md-elev-1:0 1px 2px rgba(0,0,0,.8),0 1px 3px 1px rgba(0,0,0,.7);
+            --md-elev-2:0 1px 2px rgba(0,0,0,.85),0 2px 6px 2px rgba(0,0,0,.7);
+            --md-elev-3:0 4px 8px 3px rgba(0,0,0,.75),0 1px 3px rgba(0,0,0,.8);
+            --bg:#000000; --read:rgba(255,255,0,.18); --chip-bg:rgba(255,255,0,.14); --chip-border:rgba(255,255,0,.45);
+        }
+        body[data-theme="dracula"] {
+            --md-primary:#bd93f9; --md-on-primary:#21222c;
+            --md-primary-container:#3d3654; --md-on-primary-container:#e0c8ff;
+            --md-secondary:#ff79c6; --md-on-secondary:#21222c;
+            --md-secondary-container:#3d2a3a; --md-on-secondary-container:#ffb8de;
+            --md-tertiary-container:#443a5a;
+            --md-surface:#2d2f3e; --md-surface-variant:#363848;
+            --md-on-surface:#f8f8f2; --md-on-surface-variant:#c0c0d0;
+            --md-outline:#6272a4; --md-outline-variant:#44475a;
+            --md-error:#ff5555; --md-error-container:#4a1f22;
+            --md-scrim:rgba(0,0,0,.65); --md-state-hover:rgba(189,147,249,.10); --md-state-press:rgba(189,147,249,.18);
+            --md-elev-1:0 1px 2px rgba(0,0,0,.5),0 1px 3px 1px rgba(0,0,0,.4);
+            --md-elev-2:0 1px 2px rgba(0,0,0,.55),0 2px 6px 2px rgba(0,0,0,.45);
+            --md-elev-3:0 4px 8px 3px rgba(0,0,0,.45),0 1px 3px rgba(0,0,0,.55);
+            --bg:#282a36; --read:rgba(189,147,249,.20); --chip-bg:rgba(255,255,255,.10); --chip-border:rgba(255,255,255,.28);
+        }
+        body[data-theme="nord"] {
+            --md-primary:#88c0d0; --md-on-primary:#242933;
+            --md-primary-container:#3d4a56; --md-on-primary-container:#bfe0e8;
+            --md-secondary:#8fbcbb; --md-on-secondary:#242933;
+            --md-secondary-container:#3a4a4a; --md-on-secondary-container:#c2e3e2;
+            --md-tertiary-container:#40505c;
+            --md-surface:#3b4252; --md-surface-variant:#434c5e;
+            --md-on-surface:#eceff4; --md-on-surface-variant:#d8dee9;
+            --md-outline:#616e88; --md-outline-variant:#4c566a;
+            --md-error:#bf616a; --md-error-container:#4a2f33;
+            --md-scrim:rgba(0,0,0,.6); --md-state-hover:rgba(136,192,208,.10); --md-state-press:rgba(136,192,208,.18);
+            --md-elev-1:0 1px 2px rgba(0,0,0,.5),0 1px 3px 1px rgba(0,0,0,.4);
+            --md-elev-2:0 1px 2px rgba(0,0,0,.55),0 2px 6px 2px rgba(0,0,0,.45);
+            --md-elev-3:0 4px 8px 3px rgba(0,0,0,.45),0 1px 3px rgba(0,0,0,.55);
+            --bg:#2e3440; --read:rgba(136,192,208,.20); --chip-bg:rgba(255,255,255,.10); --chip-border:rgba(255,255,255,.28);
+        }
+        body[data-theme="wmp-greenhead-hc"] {
+            --md-primary:#00ff41; --md-on-primary:#001a00;
+            --md-primary-container:#002e00; --md-on-primary-container:#66ff66;
+            --md-secondary:#66ff66; --md-on-secondary:#001a00;
+            --md-secondary-container:#002a00; --md-on-secondary-container:#bbffbb;
+            --md-tertiary-container:#003a00;
+            --md-surface:#001400; --md-surface-variant:#001e00;
+            --md-on-surface:#66ff66; --md-on-surface-variant:#bbffbb;
+            --md-outline:#00ff41; --md-outline-variant:#00a02a;
+            --md-error:#ff3344; --md-error-container:#3a0008;
+            --md-scrim:rgba(0,0,0,.85); --md-state-hover:rgba(0,255,65,.08); --md-state-press:rgba(0,255,65,.16);
+            --md-elev-1:0 1px 2px rgba(0,0,0,.8),0 1px 3px 1px rgba(0,0,0,.7);
+            --md-elev-2:0 1px 2px rgba(0,0,0,.85),0 2px 6px 2px rgba(0,0,0,.7);
+            --md-elev-3:0 4px 8px 3px rgba(0,0,0,.75),0 1px 3px rgba(0,0,0,.8);
+            --bg:#000a00; --read:rgba(0,255,65,.20); --chip-bg:rgba(0,255,65,.16); --chip-border:rgba(0,255,65,.55);
+        }
+        body[data-theme="matrix"] {
+            --md-primary:#00ff00; --md-on-primary:#001a00;
+            --md-primary-container:#002800; --md-on-primary-container:#33ff33;
+            --md-secondary:#33ff33; --md-on-secondary:#001a00;
+            --md-secondary-container:#001e00; --md-on-secondary-container:#66ff66;
+            --md-tertiary-container:#003000;
+            --md-surface:#000a00; --md-surface-variant:#001400;
+            --md-on-surface:#00cc00; --md-on-surface-variant:#009900;
+            --md-outline:#006600; --md-outline-variant:#003a00;
+            --md-error:#ff3333; --md-error-container:#3a0000;
+            --md-scrim:rgba(0,0,0,.8); --md-state-hover:rgba(0,255,0,.07); --md-state-press:rgba(0,255,0,.14);
+            --md-elev-1:0 1px 2px rgba(0,0,0,.7),0 1px 3px 1px rgba(0,0,0,.6);
+            --md-elev-2:0 1px 2px rgba(0,0,0,.75),0 2px 6px 2px rgba(0,0,0,.6);
+            --md-elev-3:0 4px 8px 3px rgba(0,0,0,.65),0 1px 3px rgba(0,0,0,.7);
+            --bg:#000000; --read:rgba(0,255,0,.18); --chip-bg:rgba(0,255,0,.12); --chip-border:rgba(0,255,0,.4);
+        }
+        body[data-theme="casio-lcd-hc"] {
+            --md-primary:#000000; --md-on-primary:#e8e8b0;
+            --md-primary-container:#c8c890; --md-on-primary-container:#000000;
+            --md-secondary:#222222; --md-on-secondary:#f0f0c0;
+            --md-secondary-container:#d8d8a0; --md-on-secondary-container:#000000;
+            --md-tertiary-container:#e0e0b0;
+            --md-surface:#f0f0c0; --md-surface-variant:#f8f8d0;
+            --md-on-surface:#000000; --md-on-surface-variant:#222222;
+            --md-outline:#000000; --md-outline-variant:#8a8a5a;
+            --md-error:#880000; --md-error-container:#f0d0c0;
+            --md-scrim:rgba(0,0,0,.5); --md-state-hover:rgba(0,0,0,.06); --md-state-press:rgba(0,0,0,.12);
+            --bg:#e8e8b0; --read:rgba(0,0,0,.15); --chip-bg:rgba(0,0,0,.10); --chip-border:rgba(0,0,0,.4);
+        }
+        body[data-theme="light-hc"] {
+            --md-primary:#000000; --md-on-primary:#ffffff;
+            --md-primary-container:#d0d0d0; --md-on-primary-container:#000000;
+            --md-secondary:#444444; --md-on-secondary:#ffffff;
+            --md-secondary-container:#e8e8e8; --md-on-secondary-container:#000000;
+            --md-tertiary-container:#f0f0f0;
+            --md-surface:#f0f0f0; --md-surface-variant:#e0e0e0;
+            --md-on-surface:#000000; --md-on-surface-variant:#222222;
+            --md-outline:#000000; --md-outline-variant:#999999;
+            --md-error:#cc0000; --md-error-container:#f0c8c8;
+            --md-scrim:rgba(0,0,0,.5); --md-state-hover:rgba(0,0,0,.06); --md-state-press:rgba(0,0,0,.12);
+            --bg:#ffffff; --read:rgba(0,0,0,.12); --chip-bg:rgba(0,0,0,.08); --chip-border:rgba(0,0,0,.35);
+        }
+        /* alias comunes: los temas solo cambian los tokens --md-* y estos alias */
+        body[data-theme]:not([data-theme="light"]):not([data-theme="dark"]) {
+            --primary:var(--md-primary); --primary-light:var(--md-secondary); --secondary:var(--md-secondary);
+            --card-bg:var(--md-surface); --text:var(--md-on-surface); --text-light:var(--md-on-surface-variant);
+            --border:var(--md-outline-variant);
+            --soft-accent:var(--md-primary-container); --soft-warm:var(--md-secondary-container);
+            --muted:var(--md-surface-variant);
+            --soft-green:var(--md-state-hover); --soft-green-strong:var(--md-state-press);
+            --md-ripple:rgba(255,255,255,.24);
+        }
         * { margin:0; padding:0; box-sizing:border-box; }
-        body { font-family:var(--font-ui); background:var(--bg); color:var(--text); line-height:1.45; min-height:100vh; transition:background .2s ease,color .2s ease; -webkit-tap-highlight-color:transparent; }
+        /* El color no se anima: al cambiar de tema el texto toma su color al instante
+           (si se anima, durante 200 ms queda texto oscuro sobre fondo oscuro) */
+        body { font-family:var(--font-ui); background:var(--bg); color:var(--text); line-height:1.45; min-height:100vh; transition:background .2s ease; -webkit-tap-highlight-color:transparent; }
         button, input, select { font-family:inherit; }
         :focus-visible { outline:2px solid var(--md-primary); outline-offset:2px; }
         ::selection { background:var(--md-primary-container); color:var(--md-on-primary-container); }
@@ -110,9 +361,20 @@
         .header p { margin:0; opacity:.85; font-size:.75rem; line-height:1.25; }
         .header-actions { display:flex; align-items:center; gap:6px; flex-wrap:wrap; justify-content:flex-end; min-width:0; }
         .theme-toggle, .profile-btn { border:1px solid var(--chip-border); background:transparent; color:inherit; border-radius:999px; min-height:32px; display:inline-flex; align-items:center; justify-content:center; gap:6px; cursor:pointer; font-weight:500; font-size:.8rem; transition:background .15s ease; }
+        /* En cabeceras muy claras (p. ej. verde) el borde y el fondo de los chips casi no se veían */
+        .header-actions .theme-toggle, .header-actions .profile-btn { border-color:currentColor; }
         .theme-toggle:hover, .profile-btn:hover { background:var(--chip-bg); }
         .theme-toggle:active, .profile-btn:active { background:var(--md-state-press); }
         .theme-toggle { padding:0 12px; }
+        /* La flecha va en un ::after para que tome el color del tema (con una imagen fija quedaba
+           marrón sobre cabeceras marrones o verdes) */
+        .theme-select-wrap { position:relative; display:inline-flex; align-items:center; min-width:0; }
+        .theme-select-wrap::after { content:""; position:absolute; right:10px; top:50%; margin-top:-2px; border-left:4px solid transparent; border-right:4px solid transparent; border-top:5px solid currentColor; opacity:.8; pointer-events:none; }
+        .theme-select { appearance:none; -webkit-appearance:none; padding:0 24px 0 10px; color:inherit; cursor:pointer; text-overflow:ellipsis; }
+        .theme-select:hover { background-color:var(--chip-bg); }
+        /* La lista desplegable abre con fondo claro del sistema. Si el texto hereda el color
+           del chip (crema sobre pergamino, por ejemplo) casi no se ve. Fondo y texto del tema. */
+        .theme-select option { background-color:var(--md-surface); color:var(--md-on-surface); }
         .profile-btn { padding:0 12px 0 9px; position:relative; top:auto; right:auto; }
         .profile-btn-avatar { font-size:1.1rem; }
         .profile-btn-label { max-width:150px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
@@ -149,7 +411,9 @@
             .header h1 { font-size:1.2rem; }
             .header p { font-size:.78rem; }
             .header-actions { width:100%; justify-content:space-between; }
-            .theme-toggle, .profile-btn { flex:1; min-width:0; }
+            .theme-select-wrap { flex:1 1 auto; min-width:0; }
+            .theme-select { width:100%; min-width:0; flex:1 1 auto; }
+            .profile-btn { flex:0 0 auto; }
             .profile-btn-label { max-width:100px; }
             .quick-tools { padding:0 16px; }
             .quick-tool { flex:1 1 calc(33.333% - 8px); min-width:130px; }
@@ -188,7 +452,7 @@
 
         #bookPanel { display:flex; flex-direction:column; min-height:540px; }
         .book-list { list-style:none; display:flex; flex-direction:column; flex:1; min-height:0; overflow-y:auto; }
-        .book-list li { padding:5px 8px; cursor:pointer; border-radius:8px; transition:background .12s; font-size:.88rem; min-height:30px; display:flex; align-items:center; }
+        .book-list li { padding:5px 8px; cursor:pointer; border-radius:8px; transition:background .12s; font-size:.88rem; min-height:30px; display:flex; align-items:center; color:var(--text); }
         .book-list li:hover { background:var(--md-state-hover); }
         .book-list li:active { background:var(--md-state-press); }
         .book-list li.has-children { cursor:pointer; }
@@ -198,7 +462,7 @@
         .book-list > li.expanded { display:flex; flex:1 1 0; flex-direction:column; height:100%; min-height:100%; overflow:hidden; align-items:stretch; }
         .chapter-list { list-style:none; margin:0; margin-left:20px; max-height:none; min-height:0; overflow-y:auto; display:none; flex:1 1 0; }
         .book-list li.expanded > .chapter-list { display:block; }
-        .chapter-list li { padding:5px 8px; cursor:pointer; border-radius:8px; font-size:.82rem; color:var(--text-light); min-height:28px; display:flex; align-items:center; }
+        .chapter-list li { padding:5px 8px; cursor:pointer; border-radius:8px; font-size:.82rem; color:var(--text); min-height:28px; display:flex; align-items:center; }
         .chapter-list li:hover { background:var(--md-state-hover); color:var(--text); }
         .chapter-list li.active { background:var(--md-primary-container); color:var(--md-on-primary-container); font-weight:500; }
         .book-filter-wrap { position:relative; margin:4px 0 4px; }
@@ -246,6 +510,15 @@
         /* Diálogos modales */
         .modal { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:var(--md-scrim); z-index:1000; justify-content:center; align-items:center; }
         .modal.active { display:flex; }
+        /* Avance de la exportacion a PDF: evita que parezca colgada mientras arma las hojas */
+        .pdf-progress { display:none; position:fixed; inset:0; z-index:1200; background:var(--md-scrim); align-items:center; justify-content:center; padding:16px; }
+        .pdf-progress.active { display:flex; }
+        .pdf-progress-card { background:var(--md-surface); color:var(--text); border-radius:20px; padding:18px 20px; width:min(340px,100%); box-shadow:var(--md-elev-3); text-align:center; }
+        .pdf-progress-title { font-weight:500; font-size:1rem; margin-bottom:6px; }
+        .pdf-progress-text { font-size:.8rem; color:var(--text-light); margin-bottom:10px; min-height:1.2em; }
+        .pdf-progress-track { height:6px; background:var(--md-surface-variant); border-radius:3px; overflow:hidden; }
+        .pdf-progress-fill { height:100%; width:0; background:var(--md-primary); border-radius:3px; transition:width .15s ease; }
+        .pdf-progress-pct { margin-top:8px; font-size:.78rem; color:var(--text-light); font-variant-numeric:tabular-nums; }
         .modal-content { background:var(--md-surface); color:var(--text); padding:18px; border-radius:28px; max-width:500px; width:90%; max-height:80vh; overflow-y:auto; box-shadow:var(--md-elev-3); }
         .modal-content h2 { color:var(--md-primary); font-size:1.1rem; font-weight:500; margin-bottom:10px; }
         .search-container { margin-top:12px; }
@@ -392,7 +665,7 @@
         .clear-btn { background:transparent; border:1px solid var(--md-error); color:var(--md-error); height:30px; padding:0 10px; border-radius:999px; font-size:.8rem; font-weight:500; cursor:pointer; transition:background .15s; }
         .clear-btn:hover { background:var(--md-error-container); color:var(--md-on-surface); }
         .modal-book-list { list-style:none; margin-top:8px; }
-        .modal-book-list li { padding:6px 10px; border-radius:8px; cursor:pointer; min-height:32px; display:flex; align-items:center; }
+        .modal-book-list li { padding:6px 10px; border-radius:8px; cursor:pointer; min-height:32px; display:flex; align-items:center; color:var(--text); }
         .modal-book-list li:hover { background:var(--md-state-hover); }
         .mobile-nav { display:none; }
         .mobile-actions { display:none; }
@@ -483,7 +756,28 @@
                 </div>
             </div>
             <div class="header-actions">
-                <button class="theme-toggle" id="themeToggleBtn" type="button" aria-label="Cambiar tema">🌙 Oscuro</button>
+                <span class="theme-select-wrap">
+                <select class="theme-toggle theme-select" id="themeSelect" aria-label="Tema de la app" title="Cambiar tema">
+                    <option value="light">📜 Pergamino</option>
+                    <option value="dark">🌙 Oscuro</option>
+                    <option value="wmp-blue">🎵 Azul</option>
+                    <option value="wmp-classic">💿 Clásico</option>
+                    <option value="winamp-classic">🎧 Winamp</option>
+                    <option value="winamp-bento">🎛️ Bento</option>
+                    <option value="winamp-modern">⚡ Moderno</option>
+                    <option value="casio-lcd">⌚ Casio LCD</option>
+                    <option value="wmp-greenhead">💚 GreenHead</option>
+                    <option value="hc-black">⬛ Alto contraste negro</option>
+                    <option value="hc-white">⬜ Alto contraste blanco</option>
+                    <option value="hc-yellow">💛 Alto contraste amarillo</option>
+                    <option value="dracula">🧛 Drácula</option>
+                    <option value="nord">❄️ Nord</option>
+                    <option value="wmp-greenhead-hc">💚 GreenHead HC</option>
+                    <option value="matrix">💻 Matrix</option>
+                    <option value="casio-lcd-hc">⌚ Casio LCD HC</option>
+                    <option value="light-hc">☀️ Claro HC</option>
+                </select>
+                </span>
                 <button class="profile-btn" id="btnProfile" title="Perfil de usuario"><span class="profile-btn-avatar">👤</span><span class="profile-btn-label">Perfil</span></button>
             </div>
         </div>
@@ -579,6 +873,14 @@
             <button type="button" class="btn btn-primary" id="btnPdfStart">Generar PDF</button>
         </div>
     </div></div>
+    <div class="pdf-progress" id="pdfProgress" role="status" aria-live="polite" aria-label="Avance de la exportación">
+        <div class="pdf-progress-card">
+            <div class="pdf-progress-title">Generando PDF…</div>
+            <div class="pdf-progress-text" id="pdfProgressText">Preparando las hojas…</div>
+            <div class="pdf-progress-track"><div class="pdf-progress-fill" id="pdfProgressFill"></div></div>
+            <div class="pdf-progress-pct" id="pdfProgressPct">0 %</div>
+        </div>
+    </div>
     <div class="modal" id="navModal"><div class="modal-content"><h2>Ir a...</h2><div class="search-container"><input type="text" class="search-input" placeholder="Buscar libro o versículo..." id="modalSearchInput"></div><ul class="modal-book-list" id="modalBookList"></ul><div id="modalSearchResults" class="search-results"></div></div></div>
     <div class="footer">Biblia Reina Valera 1960 - Texto en dominio público</div>
     <div class="mobile-actions" id="mobileActions">
@@ -35762,17 +36064,37 @@
 
             const bookmarks = [];
 
+            // Avance real: se informa cada pocos capitulos y se deja pintar al navegador.
+            // Sin estas pausas la pagina se queda congelada mientras arma las hojas.
+            const onProgress = typeof opt.onProgress === 'function' ? opt.onProgress : null;
+            let totalChaptersAll = 0;
+            bookNames.forEach(n => {
+                const chs = BIBLE[n] && BIBLE[n].chapters;
+                if (chs) totalChaptersAll += Object.keys(chs).length;
+            });
+            let chaptersLaidOut = 0;
+            function progressLabel() {
+                return 'Hoja ' + pages.length + ' · capítulo ' + chaptersLaidOut + ' de ' + totalChaptersAll;
+            }
+            async function pdfStep() {
+                if (onProgress) {
+                    const pct = totalChaptersAll ? Math.min(80, (chaptersLaidOut / totalChaptersAll) * 80) : 0;
+                    onProgress(pct, progressLabel());
+                }
+                await new Promise(r => setTimeout(r, 0));
+            }
+
             // Contenido: una portadilla por libro y despues sus capitulos
-            bookNames.forEach(bookName => {
+            for (const bookName of bookNames) {
                 const chapters = BIBLE[bookName] && BIBLE[bookName].chapters;
-                if (!chapters) return;
+                if (!chapters) continue;
                 const chIds = Object.keys(chapters);
                 bookCount++;
                 let verseTotal = 0;
                 chIds.forEach(chId => { verseTotal += (chapters[chId] || []).length; });
 
                 newPage(false);
-                const bookMark = { title: bookName, page: page.num - 1, children: [] };
+                const bookMark = { title: bookName, pageObj: page, children: [] };
                 bookmarks.push(bookMark);
                 let titleSize = Math.round(bodySize * 2.1);
                 while (titleSize > bodySize && pdfWidth(bookName, titleSize, widths) > W - ML - MR) titleSize -= 1;
@@ -35784,15 +36106,15 @@
                 page.ops.push(centeredText(F_I, Math.round(bodySize * 0.85), y, chIds.length + (chIds.length === 1 ? ' capítulo' : ' capítulos') + ' · ' + fmtInt(verseTotal) + (verseTotal === 1 ? ' versículo' : ' versículos')));
                 y -= bodySize * 2.2;
 
-                chIds.forEach(chId => {
+                for (const chId of chIds) {
                     const verses = chapters[chId] || [];
-                    if (!verses.length) return;
+                    if (!verses.length) continue;
                     chapterCount++;
                     ensure(headSize + lead * 2.4);
                     y -= bodySize * 0.95;
                     const title = bookName + ' ' + chId;
                     markPageChapter(bookName, chId);
-                    bookMark.children.push({ title: title, page: page.num - 1 });
+                    bookMark.children.push({ title: title, pageObj: page });
                     page.ops.push(rawText(F_B, headSize, ML, y, title));
                     page.ops.push(rule(ML, y - headSize * 0.62, Math.min(W - MR, ML + pdfWidth(title, headSize, widths) + 2), 0.6));
                     y -= headSize + lead * 0.7;
@@ -35812,8 +36134,60 @@
                             y -= lead;
                         });
                     });
-                });
-            });
+                    chaptersLaidOut++;
+                    if (chaptersLaidOut % 20 === 0) await pdfStep();
+                }
+            }
+
+            // Hoja de indice con los 66 libros y su pagina. Solo para la Biblia completa:
+            // se arma despues del contenido (ya se sabe en que hoja cae cada libro) y se
+            // mete detras de la portada. Las paginas siguientes corren su numero.
+            const conIndice = !optBook && bookmarks.length > 1;
+            if (conIndice) {
+                if (onProgress) onProgress(80, 'Armando el índice…');
+                const rowH = lead;
+                const colGap = 24;
+                const colW = (W - ML - MR - colGap) / 2;
+                const rowsPerCol = Math.max(8, Math.floor((H - MT - 96) / rowH));
+                const porHoja = rowsPerCol * 2;
+                const totalHojasIndice = Math.ceil(bookmarks.length / porHoja);
+                // Con las hojas de indice delante, cada portadilla corre estos lugares
+                const entradas = bookmarks.map((mark, i) => ({
+                    n: i,
+                    title: mark.title,
+                    page: pages.indexOf(mark.pageObj) + 1 + totalHojasIndice
+                }));
+                const hojasIndice = [];
+                for (let h = 0; h < totalHojasIndice; h++) {
+                    const idxPage = { ops: [], num: 0, hasHeader: false, book: '', chapters: [], isIndex: true };
+                    hojasIndice.push(idxPage);
+                    const rowSize = Math.round(bodySize * 0.9);
+                    let yy = H - MT - 10;
+                    idxPage.ops.push(centeredText(F_B, Math.round(bodySize * 1.7), yy, h === 0 ? 'Índice' : 'Índice (continuación)'));
+                    yy -= Math.round(bodySize * 1.05);
+                    idxPage.ops.push(centeredText(F_I, Math.round(bodySize * 0.8), yy, 'Libro y página'));
+                    yy -= Math.round(bodySize * 1.5);
+                    const yStart = yy;
+                    const primera = h * porHoja;
+                    for (let j = 0; j < rowsPerCol; j++) {
+                        for (let c = 0; c < 2; c++) {
+                            const idx = primera + c * rowsPerCol + j;
+                            if (idx >= entradas.length) continue;
+                            const e = entradas[idx];
+                            const x = ML + c * (colW + colGap);
+                            const yRow = yStart - j * rowH;
+                            idxPage.ops.push(rawText(F_R, rowSize, x, yRow, (e.n + 1) + '. ' + e.title));
+                            const num = String(e.page);
+                            idxPage.ops.push(rawText(F_R, rowSize, x + colW - pdfWidth(num, rowSize, widths), yRow, num));
+                            // Enlace interno: al pulsar el renglon se salta a la portadilla del libro
+                            idxPage.links = idxPage.links || [];
+                            idxPage.links.push({ x: x, y: yRow - 3, w: colW, h: rowSize + 5, targetObj: bookmarks[idx].pageObj });
+                        }
+                    }
+                }
+                pages.splice(1, 0, ...hojasIndice);
+                pages.forEach((p, i) => { p.num = i + 1; });
+            }
 
             // Encabezado de cada hoja con todos sus capitulos
             pages.forEach(p => {
@@ -35846,8 +36220,11 @@
                 const zip = await pdfDeflateBytes(crudo);
                 if (zip) comprimido = true;
                 contents.push(zip || crudo);
+                if (onProgress) onProgress(82 + ((i + 1) / pages.length) * 14, 'Comprimiendo hoja ' + (i + 1) + ' de ' + pages.length);
+                if (i % 100 === 0) await new Promise(r => setTimeout(r, 0));
             }
 
+            if (onProgress) onProgress(97, 'Armando el archivo…');
             push('%PDF-1.4\n%\u00E2\u00E3\u00CF\u00D3\n');
             const firstPageId = 6;
             const pageIds = pages.map((_, i) => firstPageId + i * 2);
@@ -35857,27 +36234,40 @@
             let nextOutlineId = outlineRootId + 1;
             const bookIds = bookmarks.map(() => nextOutlineId++);
             const chapterIds = bookmarks.map(mark => mark.children.map(() => nextOutlineId++));
+            let nextAnnotId = nextOutlineId;
             writeObj(1, '<< /Type /Catalog /Pages 2 0 R /Outlines ' + outlineRootId + ' 0 R /PageMode /UseOutlines >>');
             writeObj(2, '<< /Type /Pages /Count ' + pages.length + ' /Kids [' + pageIds.map(id => id + ' 0 R').join(' ') + '] >>');
             writeObj(3, '<< /Type /Font /Subtype /Type1 /BaseFont /' + font.regular + ' /Encoding /WinAnsiEncoding >>');
             writeObj(4, '<< /Type /Font /Subtype /Type1 /BaseFont /' + font.bold + ' /Encoding /WinAnsiEncoding >>');
             writeObj(5, '<< /Type /Font /Subtype /Type1 /BaseFont /' + font.italic + ' /Encoding /WinAnsiEncoding >>');
+            // Enlaces del indice (una anotacion Link por renglon)
+            const annotsByPage = {};
+            for (let i = 0; i < pages.length; i++) {
+                const links = pages[i].links || [];
+                if (!links.length) continue;
+                annotsByPage[i] = links.map(l => {
+                    const id = nextAnnotId++;
+                    writeObj(id, '<< /Type /Annot /Subtype /Link /Rect [' + l.x.toFixed(2) + ' ' + l.y.toFixed(2) + ' ' + (l.x + l.w).toFixed(2) + ' ' + (l.y + l.h).toFixed(2) + '] /Border [0 0 0] /Dest [' + pageIds[pages.indexOf(l.targetObj)] + ' 0 R /XYZ 0 ' + H + ' null] >>');
+                    return id;
+                });
+            }
             for (let i = 0; i < pages.length; i++) {
                 const data = contents[i];
-                writeObj(pageIds[i], '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + W + ' ' + H + '] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents ' + contentIds[i] + ' 0 R >>');
+                const annots = annotsByPage[i] ? ' /Annots [' + annotsByPage[i].map(id => id + ' 0 R').join(' ') + ']' : '';
+                writeObj(pageIds[i], '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + W + ' ' + H + '] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents ' + contentIds[i] + ' 0 R' + annots + ' >>');
                 offsets[contentIds[i]] = pos;
                 push(contentIds[i] + ' 0 obj\n<< /Length ' + data.length + (comprimido ? ' /Filter /FlateDecode' : '') + ' >>\nstream\n');
                 push(data);
                 push('\nendstream\nendobj\n');
             }
             // Marcadores navegables: libro -> capitulo
-            function outlineDest(pageIndex) {
-                return '[' + pageIds[pageIndex] + ' 0 R /XYZ 0 ' + H + ' null]';
+            function outlineDest(pageObj) {
+                return '[' + pageIds[pages.indexOf(pageObj)] + ' 0 R /XYZ 0 ' + H + ' null]';
             }
             const totalMarcas = bookmarks.reduce((n, mark) => n + 1 + mark.children.length, 0);
             writeObj(outlineRootId, '<< /Type /Outlines /First ' + bookIds[0] + ' 0 R /Last ' + bookIds[bookIds.length - 1] + ' 0 R /Count ' + totalMarcas + ' >>');
             bookmarks.forEach((mark, i) => {
-                let body = '<< /Title (' + pdfEscape(mark.title) + ') /Parent ' + outlineRootId + ' 0 R /Dest ' + outlineDest(mark.page);
+                let body = '<< /Title (' + pdfEscape(mark.title) + ') /Parent ' + outlineRootId + ' 0 R /Dest ' + outlineDest(mark.pageObj);
                 if (i > 0) body += ' /Prev ' + bookIds[i - 1] + ' 0 R';
                 if (i < bookIds.length - 1) body += ' /Next ' + bookIds[i + 1] + ' 0 R';
                 if (mark.children.length) {
@@ -35886,14 +36276,14 @@
                 body += ' >>';
                 writeObj(bookIds[i], body);
                 mark.children.forEach((child, j) => {
-                    let cb = '<< /Title (' + pdfEscape(child.title) + ') /Parent ' + bookIds[i] + ' 0 R /Dest ' + outlineDest(child.page);
+                    let cb = '<< /Title (' + pdfEscape(child.title) + ') /Parent ' + bookIds[i] + ' 0 R /Dest ' + outlineDest(child.pageObj);
                     if (j > 0) cb += ' /Prev ' + chapterIds[i][j - 1] + ' 0 R';
                     if (j < mark.children.length - 1) cb += ' /Next ' + chapterIds[i][j + 1] + ' 0 R';
                     cb += ' >>';
                     writeObj(chapterIds[i][j], cb);
                 });
             });
-            const maxId = nextOutlineId - 1;
+            const maxId = Math.max(nextOutlineId, nextAnnotId) - 1;
             const xrefStart = pos;
             let xref = 'xref\n0 ' + (maxId + 1) + '\n0000000000 65535 f \n';
             for (let id = 1; id <= maxId; id++) xref += String(offsets[id]).padStart(10, '0') + ' 00000 n \n';
@@ -35911,6 +36301,7 @@
                 }
             });
             buildBiblePdfBytes.lastInfo = { pages: pages.length, books: bookCount, chapters: chapterCount, verses: verseCount, bytes: pos, size: bodySize, family: fontKey, compressed: comprimido, book: optBook };
+            if (onProgress) onProgress(100, 'Listo: ' + pages.length + ' hojas');
             return bytes;
         }
 
@@ -35982,6 +36373,27 @@
             if (modal) modal.classList.remove('active');
         }
 
+        // Capa de avance: porcentaje, hoja en curso y capitulos recorridos
+        function setPdfProgress(pct, text) {
+            const fill = document.getElementById('pdfProgressFill');
+            const pctEl = document.getElementById('pdfProgressPct');
+            const txt = document.getElementById('pdfProgressText');
+            const p = Math.max(0, Math.min(100, Math.round(Number(pct) || 0)));
+            if (fill) fill.style.width = p + '%';
+            if (pctEl) pctEl.textContent = p + ' %';
+            if (txt && text) txt.textContent = text;
+        }
+        function showPdfProgress() {
+            const box = document.getElementById('pdfProgress');
+            if (box) box.classList.add('active');
+            setPdfProgress(0, 'Preparando las hojas…');
+        }
+        function hidePdfProgress() {
+            const box = document.getElementById('pdfProgress');
+            if (box) box.classList.remove('active');
+            setPdfProgress(0, 'Preparando las hojas…');
+        }
+
         function startPdfExport() {
             if (pdfBusy) return;
             const opt = pdfCurrentOptions();
@@ -35990,10 +36402,11 @@
             const btn = document.getElementById('btnExportBiblePdf');
             const original = btn ? btn.textContent : '';
             pdfBusy = true;
+            showPdfProgress();
             if (btn) { btn.disabled = true; btn.textContent = 'Generando PDF…'; }
             setTimeout(async () => {
                 try {
-                    const bytes = await buildBiblePdfBytes(opt);
+                    const bytes = await buildBiblePdfBytes(Object.assign({}, opt, { onProgress: setPdfProgress }));
                     const info = buildBiblePdfBytes.lastInfo || {};
                     const blob = new Blob([bytes], { type: 'application/pdf' });
                     const url = URL.createObjectURL(blob);
@@ -36010,6 +36423,7 @@
                     alert('No se pudo generar el PDF: ' + (err && err.message ? err.message : err));
                 } finally {
                     pdfBusy = false;
+                    hidePdfProgress();
                     if (btn) { btn.disabled = false; btn.textContent = original; }
                 }
             }, 80);
@@ -36134,13 +36548,21 @@
         let expandedBooks = [];
 
         // ============ INICIALIZACIÓN ============
+        // Temas disponibles: los mismos de app_audio.html
+        const BIBLIA_THEMES = ['light', 'dark', 'wmp-blue', 'wmp-classic', 'winamp-classic', 'winamp-bento',
+            'winamp-modern', 'casio-lcd', 'wmp-greenhead', 'hc-black', 'hc-white', 'hc-yellow',
+            'dracula', 'nord', 'wmp-greenhead-hc', 'matrix', 'casio-lcd-hc', 'light-hc'];
         function applyTheme(themeName) {
-            const effectiveTheme = themeName === 'dark' ? 'dark' : 'light';
+            const effectiveTheme = BIBLIA_THEMES.indexOf(themeName) >= 0 ? themeName : 'light';
             document.body.dataset.theme = effectiveTheme;
             try { localStorage.setItem('biblia_theme', effectiveTheme); } catch (err) {}
-            const btn = document.getElementById('themeToggleBtn');
-            if (btn) btn.textContent = effectiveTheme === 'dark' ? '☀️ Claro' : '🌙 Oscuro';
-            btn && (btn.title = effectiveTheme === 'dark' ? 'Activar tema claro' : 'Activar tema oscuro');
+            const sel = document.getElementById('themeSelect');
+            if (sel && sel.value !== effectiveTheme) sel.value = effectiveTheme;
+            const meta = document.querySelector('meta[name="theme-color"]');
+            if (meta) {
+                const primary = getComputedStyle(document.body).getPropertyValue('--md-primary').trim();
+                if (primary) meta.setAttribute('content', primary);
+            }
         }
 
 
@@ -36278,13 +36700,8 @@
             applyTheme(savedTheme);
             initReadingPreferences();
 
-            const themeBtn = document.getElementById('themeToggleBtn');
-            if (themeBtn) {
-                themeBtn.onclick = () => {
-                    const next = document.body.dataset.theme === 'dark' ? 'light' : 'dark';
-                    applyTheme(next);
-                };
-            }
+            const themeSelect = document.getElementById('themeSelect');
+            if (themeSelect) themeSelect.onchange = () => applyTheme(themeSelect.value);
 
             const jumpBtn = document.getElementById('quickJumpCurrent');
             if (jumpBtn) jumpBtn.onclick = () => {
@@ -36299,6 +36716,7 @@
             const todayBtn = document.getElementById('quickTodayRead');
             if (todayBtn) todayBtn.onclick = () => {
                 if (typeof updateDailyReading === 'function') updateDailyReading();
+                expandPanelById('readingPanel');
                 document.getElementById('readingPanel')?.scrollIntoView({ behavior:'smooth', block:'start' });
             };
         }

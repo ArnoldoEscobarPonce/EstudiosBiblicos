@@ -5,7 +5,7 @@
    hay red, la última copia guardada. Como esta app es un solo archivo sin
    referencias externas, esa copia del HTML basta. */
 'use strict';
-const CACHE = 'pwa-app-biblia-22';
+const CACHE = 'pwa-app-biblia-30';
 const APP = 'pwa-app-biblia-';
 const DOC = './app_biblia.html';
 
