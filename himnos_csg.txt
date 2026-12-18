@@ -10,14 +10,15 @@
 #     el carácter («Con gozo») y la tonalidad («Sol», «Fa (Capo 1 - Mi)»).
 #     La app las muestra bajo el título y no las cuenta como estrofa.
 #   • Cada estrofa va separada de la siguiente por UNA línea en blanco.
-#   • El estribillo empieza por «Coro:» en su propia línea.
+#   • El estribillo empieza por «Coro:», solo o seguido de su primera línea.
 #   • Una línea que empiece por «#» es un comentario: no aparece en la app.
 #   • Las citas bíblicas sueltas («Salmo 100:1-2») se descartan solas.
+#   • Las notas del editor («Esta letra se puede cantar con la música de #123…») no aparecen como estrofa.
 #   • Guarda el archivo en UTF-8 y con el mismo nombre: himnos_csg.txt
 #
 #  ── CÓMO GUARDAR LOS CAMBIOS ────────────────────────────────────────
 #   1. Edita este archivo y guárdalo (Ctrl + S).
-#   2. En la app: «📄 Cantos .txt» → «Abrir himnos_csg.txt».
+#   2. En la app: «☰ Menú → 📄 Archivo de cantos (.txt)» → «Abrir himnos_csg.txt».
 #   3. Si editas los cantos dentro de la app, pulsa «Guardar en el archivo»
 #      para que los cambios vuelvan aquí (o descarga y reemplaza el archivo).
 # ══════════════════════════════════════════════════════════════════════
